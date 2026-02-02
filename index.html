@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tandoori Tikka Karahi - Premium Desi BBQ Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Crimson+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D4482B;
+            --primary-dark: #A03620;
+            --gold: #D4AF37;
+            --gold-light: #F4E5C3;
+            --dark: #1A0F0A;
+            --cream: #FFF8F0;
+            --smoke: rgba(255, 255, 255, 0.05);
+            --ember: #FF6B3D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: var(--dark);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: linear-gradient(to bottom, rgba(26, 15, 10, 0.98), rgba(26, 15, 10, 0.85));
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, var(--primary), var(--ember));
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 72, 43, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 72, 43, 0.5);
+            border-color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: 
+                linear-gradient(135deg, rgba(212, 72, 43, 0.15), rgba(26, 15, 10, 0.8)),
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(255, 107, 61, 0.1), transparent 50%),
+                url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(212,175,55,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent, var(--dark));
+            z-index: 1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: rgba(255, 248, 240, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 175, 55, 0.15);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary, .cta-secondary {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .cta-primary {
+            background: linear-gradient(135deg, var(--primary), var(--ember));
+            color: white;
+            box-shadow: 0 6px 25px rgba(212, 72, 43, 0.4);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 72, 43, 0.6);
+        }
+
+        .cta-secondary {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+        }
+
+        .cta-secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .floating-ember {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--ember);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--ember);
+            animation: float 10s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-100px) translateX(50px); }
+            50% { transform: translateY(-200px) translateX(-30px); }
+            75% { transform: translateY(-300px) translateX(40px); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(255, 248, 240, 0.7);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* Menu Section */
+        .menu-categories {
+            display: grid;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-category {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05), rgba(255, 107, 61, 0.05));
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold);
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-info h3 {
+            font-size: 1.3rem;
+            color: var(--cream);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: rgba(255, 248, 240, 0.6);
+            font-style: italic;
+        }
+
+        .item-prices {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .price-label {
+            font-size: 0.85rem;
+            color: rgba(255, 248, 240, 0.5);
+            display: block;
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(255, 107, 61, 0.08));
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .reviewer-info h4 {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .review-stars {
+            color: var(--gold);
+        }
+
+        .review-text {
+            color: rgba(255, 248, 240, 0.8);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        /* Order Form Section */
+        .order-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(255, 107, 61, 0.08));
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(26, 15, 10, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            color: var(--cream);
+            font-size: 1rem;
+            font-family: 'Crimson Pro', serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .error-message {
+            color: var(--ember);
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.3rem;
+            background: linear-gradient(135deg, var(--primary), var(--ember));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Crimson Pro', serif;
+            box-shadow: 0 6px 25px rgba(212, 72, 43, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 72, 43, 0.6);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .whatsapp-info {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .whatsapp-info p {
+            color: rgba(255, 248, 240, 0.7);
+            margin-bottom: 1rem;
+        }
+
+        .whatsapp-number {
+            color: var(--gold);
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, rgba(26, 15, 10, 0.98), rgba(212, 72, 43, 0.1));
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 248, 240, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: rgba(255, 248, 240, 0.5);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 1rem 5%;
+            }
+
+            .order-form-container {
+                padding: 2rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(46, 125, 50, 0.2));
+            border: 1px solid rgba(76, 175, 80, 0.5);
+            color: #81C784;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">TANDOORI TIKKA</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#order">Order Now</a></li>
+            </ul>
+            <a href="#order" class="order-btn">Book Table</a>
+            <button class="mobile-menu-btn">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="floating-ember" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-ember" style="top: 60%; left: 80%; animation-delay: 2s;"></div>
+        <div class="floating-ember" style="top: 40%; left: 30%; animation-delay: 4s;"></div>
+        <div class="floating-ember" style="top: 70%; left: 60%; animation-delay: 6s;"></div>
+        
+        <div class="hero-content">
+            <div class="rating">
+                <span class="stars">★★★★★</span>
+                <span>4.8 (29 Reviews)</span>
+            </div>
+            <h1>Tandoori Tikka Karahi</h1>
+            <p class="hero-subtitle">Where Flames Meet Flavor</p>
+            <p class="hero-description">
+                Experience the pinnacle of desi BBQ excellence. Premium cuts, traditional techniques, and authentic flavors crafted for the most discerning palates.
+            </p>
+            <div class="cta-buttons">
+                <a href="#order" class="cta-primary">Order Via WhatsApp</a>
+                <a href="#menu" class="cta-secondary">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <h2 class="section-title">Signature Menu</h2>
+        <p class="section-subtitle">Curated selection from our master chefs</p>
+
+        <div class="menu-categories">
+            <!-- Live BBQ -->
+            <div class="menu-category">
+                <h3 class="category-title">🔥 Live BBQ Specialties</h3>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Malai Boti</h3>
+                            <p class="item-description">Tender chicken marinated in cream & spices, grilled to perfection</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">6 Pcs</span>
+                                <span class="price">380/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Tikka Boti</h3>
+                            <p class="item-description">Classic tikka with our secret blend of aromatic spices</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">6 Pcs</span>
+                                <span class="price">290/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Kabab</h3>
+                            <p class="item-description">Minced chicken with herbs, charcoal-grilled excellence</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">1 Pcs</span>
+                                <span class="price">240/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Beef Kabab</h3>
+                            <p class="item-description">Premium beef seekh kabab with traditional spices</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">1 Pcs</span>
+                                <span class="price">280/-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chicken Karahi -->
+            <div class="menu-category">
+                <h3 class="category-title">🍲 Premium Chicken Karahi</h3>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Tandoori Karahi</h3>
+                            <p class="item-description">Tandoori chicken in rich tomato & spice gravy</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">1250/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">2400/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken White Karahi</h3>
+                            <p class="item-description">Creamy white karahi with authentic flavors</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">1350/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">2600/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Tomato Karahi</h3>
+                            <p class="item-description">Fresh tomatoes, ginger & green chilies</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">1350/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">2600/-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mutton Karahi -->
+            <div class="menu-category">
+                <h3 class="category-title">🥘 Exquisite Mutton Karahi</h3>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Mutton Tandoori</h3>
+                            <p class="item-description">Tender mutton pieces in smoky tandoori masala</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">2250/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">4400/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Mutton Sulemani</h3>
+                            <p class="item-description">Traditional Sulemani style mutton karahi</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">2450/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">4800/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Mutton Afghani</h3>
+                            <p class="item-description">Afghani-style mutton with rich, creamy texture</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">2450/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">4800/-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Tawa -->
+            <div class="menu-category">
+                <h3 class="category-title">🍳 Live Tawa Excellence</h3>
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Boneless Handi</h3>
+                            <p class="item-description">Boneless chicken in aromatic handi gravy</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">1250/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">2400/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Beef Kabab Masala</h3>
+                            <p class="item-description">Succulent beef kabab in spicy masala</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">1350/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">2600/-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-info">
+                            <h3>Chicken Qeema</h3>
+                            <p class="item-description">Minced chicken with traditional tawa spices</p>
+                        </div>
+                        <div class="item-prices">
+                            <div>
+                                <span class="price-label">Half</span>
+                                <span class="price">1250/-</span>
+                            </div>
+                            <div>
+                                <span class="price-label">Full</span>
+                                <span class="price">2400/-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <h2 class="section-title">What Our Guests Say</h2>
+        <p class="section-subtitle">Testimonials from our valued patrons</p>
+
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">A</div>
+                    <div class="reviewer-info">
+                        <h4>Ahmed Hassan</h4>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">
+                    "The best desi BBQ I've ever had! The Malai Boti is incredibly tender and the flavors are absolutely authentic. The ambiance and service match the quality of food. Worth every penny!"
+                </p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">S</div>
+                    <div class="reviewer-info">
+                        <h4>Sara Khan</h4>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">
+                    "Exceptional quality and taste! The Mutton Sulemani Karahi is a must-try. Perfect blend of spices, and you can taste the quality in every bite. Highly recommended for special occasions."
+                </p>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <div class="reviewer-avatar">F</div>
+                    <div class="reviewer-info">
+                        <h4>Faisal Raza</h4>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">
+                    "Outstanding experience from start to finish. The live BBQ is entertainment in itself, and the taste is phenomenal. The Chicken Tikka Boti and Beef Kabab are my personal favorites!"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order">
+        <h2 class="section-title">Place Your Order</h2>
+        <p class="section-subtitle">Reserve your table or order for delivery</p>
+
+        <div class="order-form-container">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                    <span class="error-message" id="nameError">Please enter your name</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required placeholder="03XX-XXXXXXX">
+                    <span class="error-message" id="phoneError">Please enter a valid phone number</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address *</label>
+                    <textarea id="address" name="address" required placeholder="House #, Street, Area, City"></textarea>
+                    <span class="error-message" id="addressError">Please enter your complete address</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="order">Your Order Details *</label>
+                    <textarea id="order" name="order" required placeholder="Please specify items, quantities, and any special instructions"></textarea>
+                    <span class="error-message" id="orderError">Please enter your order details</span>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Order via WhatsApp</button>
+                
+                <div class="success-message" id="successMessage">
+                    ✓ Redirecting to WhatsApp...
+                </div>
+            </form>
+
+            <div class="whatsapp-info">
+                <p>Or call us directly:</p>
+                <a href="tel:+923211124906" class="whatsapp-number">📞 0321 1124906</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Tandoori Tikka Karahi</h3>
+                <p>Premium desi BBQ experience in the heart of Lahore. Where tradition meets excellence.</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Location</h3>
+                <p>Commercial Broadway</p>
+                <p>186b, Phase 8</p>
+                <p>Lahore, Pakistan</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <p>Monday - Sunday</p>
+                <p>12:00 PM - 12:00 AM</p>
+                <p>Last Order: 11:30 PM</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Phone: 0321 1124906</p>
+                <p>WhatsApp Orders Available</p>
+                <a href="#order">Book Your Table</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Tandoori Tikka Karahi. All rights reserved. Crafted with passion for BBQ excellence.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form Validation and WhatsApp Integration
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset errors
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const order = document.getElementById('order').value.trim();
+            
+            let isValid = true;
+            
+            // Validate name
+            if (name.length < 2) {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+            
+            // Validate phone (Pakistani format)
+            const phoneRegex = /^(03\d{9}|92\d{10})$/;
+            const cleanPhone = phone.replace(/[\s-]/g, '');
+            if (!phoneRegex.test(cleanPhone)) {
+                document.getElementById('phoneError').classList.add('show');
+                document.getElementById('phoneError').textContent = 'Please enter valid Pakistani phone number (03XX-XXXXXXX)';
+                isValid = false;
+            }
+            
+            // Validate address
+            if (address.length < 10) {
+                document.getElementById('addressError').classList.add('show');
+                document.getElementById('addressError').textContent = 'Please enter complete delivery address';
+                isValid = false;
+            }
+            
+            // Validate order
+            if (order.length < 5) {
+                document.getElementById('orderError').classList.add('show');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Show success message
+                document.getElementById('successMessage').classList.add('show');
+                
+                // Prepare WhatsApp message
+                const whatsappNumber = '923211124906'; // Restaurant's WhatsApp number
+                const message = `*New Order - Tandoori Tikka Karahi*
+                
+*Name:* ${name}
+*Phone:* ${phone}
+*Address:* ${address}
+
+*Order Details:*
+${order}
+
+_Order placed via website_`;
+                
+                // Encode message and create WhatsApp URL
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                
+                // Redirect to WhatsApp after short delay
+                setTimeout(() => {
+                    window.open(whatsappURL, '_blank');
+                    // Reset form
+                    document.getElementById('orderForm').reset();
+                    document.getElementById('successMessage').classList.remove('show');
+                }, 1500);
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        let lastScroll = 0;
+        const header = document.querySelector('header');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                header.style.background = 'rgba(26, 15, 10, 0.98)';
+                header.style.backdropFilter = 'blur(20px)';
+            } else {
+                header.style.background = 'linear-gradient(to bottom, rgba(26, 15, 10, 0.98), rgba(26, 15, 10, 0.85))';
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Mobile menu toggle (simple implementation)
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '100%';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = 'rgba(26, 15, 10, 0.98)';
+                navLinks.style.padding = '2rem';
+            }
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe menu items and review cards
+        document.querySelectorAll('.menu-category, .review-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
