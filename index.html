@@ -602,7 +602,396 @@
             cursor: pointer;
         }
 
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, rgba(212, 72, 43, 0.1), rgba(212, 175, 55, 0.05));
+            padding: 4rem 5%;
+            margin: 4rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-label {
+            color: rgba(255, 248, 240, 0.8);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Specialties Section */
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .specialty-card {
+            position: relative;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(255, 107, 61, 0.08));
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .specialty-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--ember));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
+        }
+
+        .specialty-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .specialty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .specialty-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .specialty-card p {
+            color: rgba(255, 248, 240, 0.8);
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 72, 43, 0.3), rgba(212, 175, 55, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-placeholder {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(26, 15, 10, 0.95), transparent);
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255, 248, 240, 0.8);
+            font-size: 0.9rem;
+        }
+
+        /* Process Section */
+        .process-timeline {
+            max-width: 900px;
+            margin: 3rem auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), var(--ember));
+            transform: translateX(-50%);
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 1fr 80px 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .process-step:nth-child(even) .step-content:first-child {
+            order: 3;
+            text-align: left;
+        }
+
+        .step-content {
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(255, 107, 61, 0.08));
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .step-content:hover {
+            transform: scale(1.05);
+            border-color: var(--gold);
+        }
+
+        .step-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content p {
+            color: rgba(255, 248, 240, 0.8);
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--ember));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 5px 20px rgba(212, 72, 43, 0.5);
+            z-index: 10;
+            position: relative;
+        }
+
+        .step-placeholder {
+            text-align: right;
+        }
+
+        .process-step:nth-child(even) .step-placeholder {
+            text-align: left;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--primary), var(--ember));
+            padding: 5rem 5%;
+            margin: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cta-banner-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        .cta-banner-btn {
+            background: white;
+            color: var(--primary);
+            padding: 1.3rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-banner-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Mobile Navigation */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 15, 10, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            padding: 6rem 2rem 2rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .mobile-nav.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .mobile-nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .mobile-nav-links a:hover {
+            color: var(--gold);
+            transform: translateX(10px);
+        }
+
+        .mobile-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 2.5rem;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
         /* Responsive */
+        @media (max-width: 1024px) {
+            .process-timeline::before {
+                left: 40px;
+            }
+
+            .process-step {
+                grid-template-columns: 80px 1fr;
+            }
+
+            .step-placeholder {
+                display: none;
+            }
+
+            .process-step:nth-child(even) .step-content:first-child {
+                order: initial;
+                text-align: left;
+            }
+        }
+
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
@@ -612,20 +1001,39 @@
                 display: block;
             }
 
+            .hero {
+                height: auto;
+                min-height: 100vh;
+                padding: 8rem 2rem 4rem;
+            }
+
             .hero h1 {
-                font-size: 3rem;
+                font-size: 2.5rem;
             }
 
             .hero-subtitle {
-                font-size: 1.2rem;
+                font-size: 1rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
             }
 
             .section-title {
-                font-size: 2.5rem;
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
             }
 
             .cta-buttons {
                 flex-direction: column;
+                width: 100%;
+            }
+
+            .cta-primary, .cta-secondary {
+                width: 100%;
             }
 
             .footer-content {
@@ -637,7 +1045,111 @@
             }
 
             .order-form-container {
-                padding: 2rem;
+                padding: 1.5rem;
+            }
+
+            section {
+                padding: 4rem 5%;
+            }
+
+            .menu-category {
+                padding: 1.5rem;
+            }
+
+            .item-prices {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-end;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .stat-card {
+                padding: 1.5rem;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-banner h2 {
+                font-size: 2rem;
+            }
+
+            .cta-banner p {
+                font-size: 1.1rem;
+            }
+
+            .process-step {
+                grid-template-columns: 60px 1fr;
+                gap: 1rem;
+                margin-bottom: 3rem;
+            }
+
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .order-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .rating {
+                font-size: 0.9rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .stars {
+                font-size: 1rem;
+            }
+
+            .cta-primary, .cta-secondary {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .item-info h3 {
+                font-size: 1.1rem;
+            }
+
+            .price {
+                font-size: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -676,9 +1188,21 @@
                 <li><a href="#order">Order Now</a></li>
             </ul>
             <a href="#order" class="order-btn">Book Table</a>
-            <button class="mobile-menu-btn">☰</button>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
         </nav>
     </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <button class="mobile-close" id="mobileClose">✕</button>
+        <ul class="mobile-nav-links">
+            <li><a href="#home" class="mobile-nav-link">Home</a></li>
+            <li><a href="#menu" class="mobile-nav-link">Menu</a></li>
+            <li><a href="#reviews" class="mobile-nav-link">Reviews</a></li>
+            <li><a href="#order" class="mobile-nav-link">Order Now</a></li>
+            <li><a href="tel:+923211124906" class="mobile-nav-link">Call Us</a></li>
+        </ul>
+    </div>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
@@ -700,6 +1224,172 @@
             <div class="cta-buttons">
                 <a href="#order" class="cta-primary">Order Via WhatsApp</a>
                 <a href="#menu" class="cta-secondary">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-number" data-count="15">0</span>
+                <span class="stat-label">Years of Excellence</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="50">0</span>
+                <span class="stat-label">Signature Dishes</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="10000">0</span>
+                <span class="stat-label">Happy Customers</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" data-count="4.8">0</span>
+                <span class="stat-label">Average Rating</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us Section -->
+    <section>
+        <h2 class="section-title">Why We're Different</h2>
+        <p class="section-subtitle">The Tandoori Tikka difference in every bite</p>
+        
+        <div class="specialties-grid">
+            <div class="specialty-card">
+                <span class="specialty-icon">🔥</span>
+                <h3>Live BBQ Experience</h3>
+                <p>Watch our master chefs prepare your meal on traditional tandoors and live grills, bringing authentic flavors and entertainment to your table.</p>
+            </div>
+            
+            <div class="specialty-card">
+                <span class="specialty-icon">🥩</span>
+                <h3>Premium Quality Meat</h3>
+                <p>We source only the finest cuts from trusted suppliers. Every piece is hand-selected and marinated with our secret blend of spices.</p>
+            </div>
+            
+            <div class="specialty-card">
+                <span class="specialty-icon">👨‍🍳</span>
+                <h3>Expert Chefs</h3>
+                <p>Our culinary team brings decades of combined experience in traditional desi BBQ and karahi preparation techniques.</p>
+            </div>
+            
+            <div class="specialty-card">
+                <span class="specialty-icon">🌿</span>
+                <h3>Fresh Ingredients</h3>
+                <p>Daily sourced herbs, spices, and vegetables ensure that every dish bursts with authentic, vibrant flavors.</p>
+            </div>
+            
+            <div class="specialty-card">
+                <span class="specialty-icon">✨</span>
+                <h3>Luxurious Ambiance</h3>
+                <p>Elegant setting perfect for family gatherings, business dinners, or special celebrations in the heart of Lahore.</p>
+            </div>
+            
+            <div class="specialty-card">
+                <span class="specialty-icon">⚡</span>
+                <h3>Quick Service</h3>
+                <p>Despite our attention to detail, we ensure your food arrives fresh and hot, whether dining in or ordering delivery.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section>
+        <h2 class="section-title">Visual Feast</h2>
+        <p class="section-subtitle">A glimpse of our culinary artistry</p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🍢</div>
+                <div class="gallery-overlay">
+                    <h4>Sizzling Seekh Kabab</h4>
+                    <p>Fresh off the tandoor</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🍛</div>
+                <div class="gallery-overlay">
+                    <h4>Mutton Karahi</h4>
+                    <p>Rich, aromatic perfection</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🔥</div>
+                <div class="gallery-overlay">
+                    <h4>Live Grill Action</h4>
+                    <p>Experience the flames</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🍗</div>
+                <div class="gallery-overlay">
+                    <h4>Malai Boti</h4>
+                    <p>Creamy, tender delight</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🥘</div>
+                <div class="gallery-overlay">
+                    <h4>White Karahi Special</h4>
+                    <p>Our signature dish</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🍴</div>
+                <div class="gallery-overlay">
+                    <h4>Fine Dining Setup</h4>
+                    <p>Elegant atmosphere</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process Section -->
+    <section>
+        <h2 class="section-title">Our Culinary Process</h2>
+        <p class="section-subtitle">From selection to perfection</p>
+        
+        <div class="process-timeline">
+            <div class="process-step">
+                <div class="step-content">
+                    <h3>Premium Selection</h3>
+                    <p>We hand-pick the finest cuts of meat and freshest ingredients every morning from trusted suppliers.</p>
+                </div>
+                <div class="step-number">1</div>
+                <div class="step-placeholder"></div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-placeholder"></div>
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Secret Marinade</h3>
+                    <p>Each piece is marinated for hours in our proprietary blend of spices, yogurt, and herbs for maximum flavor.</p>
+                </div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-content">
+                    <h3>Traditional Cooking</h3>
+                    <p>Our chefs use authentic tandoors and live grills, maintaining centuries-old techniques for that perfect char and smoke.</p>
+                </div>
+                <div class="step-number">3</div>
+                <div class="step-placeholder"></div>
+            </div>
+            
+            <div class="process-step">
+                <div class="step-placeholder"></div>
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Perfection Served</h3>
+                    <p>Hot, fresh, and beautifully presented - every dish is a masterpiece ready to delight your senses.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -979,6 +1669,15 @@
         </div>
     </section>
 
+    <!-- CTA Banner -->
+    <div class="cta-banner">
+        <div class="cta-banner-content">
+            <h2>Ready to Experience Excellence?</h2>
+            <p>Join thousands of satisfied customers who've made us Lahore's premier BBQ destination</p>
+            <a href="#order" class="cta-banner-btn">Order Now on WhatsApp</a>
+        </div>
+    </div>
+
     <!-- Order Section -->
     <section id="order">
         <h2 class="section-title">Place Your Order</h2>
@@ -1065,6 +1764,68 @@
     </footer>
 
     <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileClose = document.getElementById('mobileClose');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileClose.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Animated Counter for Stats
+        function animateCounter(element) {
+            const target = parseFloat(element.getAttribute('data-count'));
+            const duration = 2000;
+            const increment = target / (duration / 16);
+            let current = 0;
+            const isDecimal = target % 1 !== 0;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = isDecimal ? target.toFixed(1) : Math.floor(target);
+                    clearInterval(timer);
+                } else {
+                    element.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
+                }
+            }, 16);
+        }
+
+        // Intersection Observer for Stats
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(num => {
+                        if (num.textContent === '0') {
+                            animateCounter(num);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
         // Form Validation and WhatsApp Integration
         document.getElementById('orderForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -1113,7 +1874,7 @@
                 document.getElementById('successMessage').classList.add('show');
                 
                 // Prepare WhatsApp message
-                const whatsappNumber = '923211124906'; // Restaurant's WhatsApp number
+                const whatsappNumber = '923211124906';
                 const message = `*New Order - Tandoori Tikka Karahi*
                 
 *Name:* ${name}
@@ -1132,7 +1893,6 @@ _Order placed via website_`;
                 // Redirect to WhatsApp after short delay
                 setTimeout(() => {
                     window.open(whatsappURL, '_blank');
-                    // Reset form
                     document.getElementById('orderForm').reset();
                     document.getElementById('successMessage').classList.remove('show');
                 }, 1500);
@@ -1145,9 +1905,13 @@ _Order placed via website_`;
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
                     });
                 }
             });
@@ -1163,37 +1927,22 @@ _Order placed via website_`;
             if (currentScroll > 100) {
                 header.style.background = 'rgba(26, 15, 10, 0.98)';
                 header.style.backdropFilter = 'blur(20px)';
+                header.style.boxShadow = '0 4px 20px rgba(212, 175, 55, 0.2)';
             } else {
                 header.style.background = 'linear-gradient(to bottom, rgba(26, 15, 10, 0.98), rgba(26, 15, 10, 0.85))';
+                header.style.boxShadow = 'none';
             }
             
             lastScroll = currentScroll;
         });
 
-        // Mobile menu toggle (simple implementation)
-        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-            const navLinks = document.querySelector('.nav-links');
-            if (navLinks.style.display === 'flex') {
-                navLinks.style.display = 'none';
-            } else {
-                navLinks.style.display = 'flex';
-                navLinks.style.flexDirection = 'column';
-                navLinks.style.position = 'absolute';
-                navLinks.style.top = '100%';
-                navLinks.style.left = '0';
-                navLinks.style.right = '0';
-                navLinks.style.background = 'rgba(26, 15, 10, 0.98)';
-                navLinks.style.padding = '2rem';
-            }
-        });
-
-        // Add animation on scroll
+        // Add animation on scroll for various elements
         const observerOptions = {
             threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
+            rootMargin: '0px 0px -100px 0px'
         };
 
-        const observer = new IntersectionObserver((entries) => {
+        const fadeInObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.style.opacity = '1';
@@ -1202,12 +1951,117 @@ _Order placed via website_`;
             });
         }, observerOptions);
 
-        // Observe menu items and review cards
-        document.querySelectorAll('.menu-category, .review-card').forEach(el => {
+        // Observe menu items, review cards, specialty cards, and gallery items
+        document.querySelectorAll('.menu-category, .review-card, .specialty-card, .gallery-item, .step-content').forEach(el => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(30px)';
             el.style.transition = 'all 0.6s ease';
-            observer.observe(el);
+            fadeInObserver.observe(el);
+        });
+
+        // Parallax effect for floating embers
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const embers = document.querySelectorAll('.floating-ember');
+            embers.forEach((ember, index) => {
+                const speed = 0.5 + (index * 0.1);
+                ember.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add ripple effect on button clicks
+        document.querySelectorAll('.cta-primary, .cta-secondary, .submit-btn, .cta-banner-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add CSS for ripple animation dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Interactive hover effect for gallery items
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mousemove', (e) => {
+                const rect = item.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                item.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+        // Form input animations
+        document.querySelectorAll('.form-group input, .form-group textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+                this.parentElement.style.transition = 'transform 0.3s ease';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+
+        // Add loading state to submit button
+        const submitBtn = document.querySelector('.submit-btn');
+        const originalText = submitBtn.textContent;
+        
+        document.getElementById('orderForm').addEventListener('submit', function() {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing...';
+            
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalText;
+            }, 2000);
+        });
+
+        // Page load animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 100);
         });
     </script>
 </body>
